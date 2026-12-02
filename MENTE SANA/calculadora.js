@@ -1,4 +1,5 @@
 
+
 function calculaIMC() {
 
     const peso = parseFloat(document.getElementById('peso').value);

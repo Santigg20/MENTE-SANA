@@ -1,4 +1,3 @@
-
 /* ==============================
    PÁGINA ¿QUIÉNES SOMOS?
 ================================ */
@@ -13,7 +12,7 @@
 
 /* PORTADA */
 
-.portada-sobre {
+.portadaSobre {
     background: linear-gradient(135deg, #07518b, #00b5a5);
     color: white;
     text-align: center;
@@ -23,13 +22,13 @@
     box-shadow: 0 8px 25px rgba(0, 80, 120, 0.15);
 }
 
-.portada-sobre h1 {
+.portadaSobre h1 {
     font-size: 42px;
     margin-bottom: 20px;
     color: white;
 }
 
-.portada-sobre p {
+.portadaSobre p {
     max-width: 800px;
     margin: 0 auto;
     font-size: 18px;
@@ -46,20 +45,20 @@
     margin: 55px 0;
 }
 
-.texto-sobre,
-.texto-historia {
+.textoSobre,
+.textoHistoria {
     flex: 1;
 }
 
-.texto-sobre h2,
-.texto-historia h2 {
+.textoSobre h2,
+.textoHistoria h2 {
     color: #07518b;
     font-size: 30px;
     margin-bottom: 20px;
 }
 
-.texto-sobre p,
-.texto-historia p {
+.textoSobre p,
+.textoHistoria p {
     font-size: 16px;
     line-height: 1.8;
     margin-bottom: 17px;
@@ -67,13 +66,13 @@
 
 /* IMÁGENES */
 
-.imagen-sobre,
-.imagen-historia {
+.imagenSobre,
+.imagenHistoria {
     flex: 1;
 }
 
-.imagen-sobre img,
-.imagen-historia img {
+.imagenSobre img,
+.imagenHistoria img {
     width: 100%;
     height: 350px;
     object-fit: cover;
@@ -83,7 +82,7 @@
 
 /* VIDEO */
 
-.video-sobre {
+.videoSobre {
     text-align: center;
     background: #eaf7fb;
     padding: 40px 25px;
@@ -91,20 +90,20 @@
     margin: 55px 0;
 }
 
-.video-sobre h2 {
+.videoSobre h2 {
     color: #07518b;
     font-size: 30px;
     margin-bottom: 15px;
 }
 
-.video-sobre p {
+.videoSobre p {
     max-width: 750px;
     margin: 0 auto 25px;
     line-height: 1.7;
     font-size: 16px;
 }
 
-.video-sobre video {
+.videoSobre video {
     width: 100%;
     max-width: 850px;
     max-height: 480px;
@@ -115,7 +114,7 @@
 
 /* TARJETA DE VISIÓN */
 
-.tarjeta-sobre {
+.tarjetaSobre {
     background: white;
     padding: 30px;
     margin: 40px 0;
@@ -124,13 +123,13 @@
     box-shadow: 0 5px 20px rgba(0, 70, 110, 0.10);
 }
 
-.tarjeta-sobre h2 {
+.tarjetaSobre h2 {
     color: #07518b;
     font-size: 27px;
     margin-bottom: 15px;
 }
 
-.tarjeta-sobre p {
+.tarjetaSobre p {
     line-height: 1.8;
     font-size: 16px;
 }
@@ -155,13 +154,13 @@
     font-size: 16px;
 }
 
-.lista-valores {
+.listaValores {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
 
-.lista-valores > div {
+.listaValores > div {
     background: white;
     padding: 25px 20px;
     border-radius: 15px;
@@ -170,18 +169,18 @@
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.lista-valores > div:hover {
+.listaValores > div:hover {
     transform: translateY(-6px);
     box-shadow: 0 10px 25px rgba(0, 70, 110, 0.16);
 }
 
-.lista-valores h3 {
+.listaValores h3 {
     color: #07518b;
     font-size: 21px;
     margin-bottom: 12px;
 }
 
-.lista-valores p {
+.listaValores p {
     font-size: 15px;
     line-height: 1.7;
     margin: 0;
@@ -189,7 +188,7 @@
 
 /* MENSAJE FINAL */
 
-.mensaje-sobre {
+.mensajeSobre {
     text-align: center;
     background: linear-gradient(135deg, #e5f7f4, #eaf7fb);
     padding: 40px 25px;
@@ -197,13 +196,13 @@
     margin: 55px 0 25px;
 }
 
-.mensaje-sobre h2 {
+.mensajeSobre h2 {
     color: #07518b;
     font-size: 30px;
     margin-bottom: 15px;
 }
 
-.mensaje-sobre p {
+.mensajeSobre p {
     max-width: 700px;
     margin: 0 auto;
     font-size: 17px;
@@ -213,7 +212,7 @@
 /* DISEÑO RESPONSIVO */
 
 @media (max-width: 900px) {
-    .lista-valores {
+    .listaValores {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -222,8 +221,8 @@
         gap: 25px;
     }
 
-    .imagen-sobre img,
-    .imagen-historia img {
+    .imagenSobre img,
+    .imagenHistoria img {
         height: 280px;
     }
 }
@@ -233,15 +232,15 @@
         padding: 20px 15px;
     }
 
-    .portada-sobre {
+    .portadaSobre {
         padding: 45px 20px;
     }
 
-    .portada-sobre h1 {
+    .portadaSobre h1 {
         font-size: 32px;
     }
 
-    .portada-sobre p {
+    .portadaSobre p {
         font-size: 16px;
     }
 
@@ -251,42 +250,42 @@
         margin: 35px 0;
     }
 
-    .historia .imagen-historia {
+    .historia .imagenHistoria {
         order: 2;
     }
 
-    .historia .texto-historia {
+    .historia .textoHistoria {
         order: 1;
     }
 
-    .imagen-sobre,
-    .imagen-historia {
+    .imagenSobre,
+    .imagenHistoria {
         width: 100%;
     }
 
-    .imagen-sobre img,
-    .imagen-historia img {
+    .imagenSobre img,
+    .imagenHistoria img {
         height: auto;
         max-height: 350px;
     }
 
-    .texto-sobre h2,
-    .texto-historia h2,
-    .video-sobre h2,
+    .textoSobre h2,
+    .textoHistoria h2,
+    .videoSobre h2,
     .valores h2,
-    .mensaje-sobre h2 {
+    .mensajeSobre h2 {
         font-size: 26px;
     }
 
-    .lista-valores {
+    .listaValores {
         grid-template-columns: 1fr;
     }
 
-    .video-sobre {
+    .videoSobre {
         padding: 30px 15px;
     }
 
-    .tarjeta-sobre {
+    .tarjetaSobre {
         padding: 25px 20px;
     }
 }

@@ -1,46 +1,49 @@
 <?php
+// Inicia la sesión del usuario.
 session_start();
 
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+// Genera un token de seguridad CSRF si no existe.
+if (empty($_SESSION['csrfToken'])) {
+    $_SESSION['csrfToken'] = bin2hex(random_bytes(32));
 }
 ?>
 
-
-<form action="procesar_formulario.php" method="post">
-
-    <input type="hidden" name="csrf_token"
-           value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
-
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+    <!-- Configuración general del documento -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título de la página -->
     <title>Salud Mental Ayax</title>
+
+    <!-- Conexión con la hoja de estilos -->
     <link rel="stylesheet" href="estilos.css">
 </head>
 
 <body>
 
+    <!-- Encabezado y menú de navegación -->
     <header>
-        <nav class="navbar">
+        <nav class="barraNavegacion">
 
-            <!-- Logo a la izquierda -->
+            <!-- Logotipo de la empresa -->
             <a href="index.html" class="logo">
                 <img src="logo2.png" alt="Logo de la empresa">
             </a>
-           
-            <div class="nombre_empresa">
+
+            <!-- Nombre y marca de la empresa -->
+            <div class="nombreEmpresa">
                 <p>
-                    <span class="nombre-principal">Mente Sana</span>
-                    <span class="nombre-marca">AYAX </span>
-                    <span class="nombre-subtitulo">Salud Mental</span>
+                    <span class="nombrePrincipal">Mente Sana</span>
+                    <span class="nombreMarca">AYAX</span>
+                    <span class="nombreSubtitulo">Salud Mental</span>
                 </p>
             </div>
 
-            <!-- Enlaces a la derecha -->
+            <!-- Opciones del menú principal -->
             <ul class="menu">
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="Temas.html">Temas</a></li>
@@ -49,115 +52,189 @@ if (empty($_SESSION['csrf_token'])) {
                 <li><a href="Consejos.html">Consejos</a></li>
                 <li><a href="Ayuda.php" class="activo">Ayuda</a></li>
                 <li><a href="sobre.html">¿Quiénes Somos?</a></li>
-
             </ul>
 
         </nav>
     </header>
 
-<main>
-    <section class="contenido-ayuda">
+    <!-- Contenido principal de la página -->
+    <main>
 
-        <!-- Imagen a la izquierda -->
-        <div class="imagen-ayuda">
-            <img src="ayuda_imagen.jpg" alt="Imagen de ayuda">
+        <section class="contenidoAyuda">
+
+            <!-- Imagen de apoyo del apartado de ayuda -->
+            <div class="imagenAyuda">
+                <img src="ayuda_imagen.jpg" alt="Imagen de ayuda">
+            </div>
+
+            <!-- Texto informativo para el usuario -->
+            <div class="textoAyuda">
+
+                <h1>No estás solo</h1>
+
+                <h3>
+                    Pedir ayuda también es una forma
+                    de cuidarte.
+                </h3>
+
+                <p>
+                    Si te sientes triste, abrumado o con dificultades
+                    para manejar tus emociones. Para recibir ayuda
+                    puedes registrarte, y nos pondremos en contacto contigo.
+                </p>
+
+            </div>
+
+            <!-- Contenedor del formulario de ayuda -->
+            <div class="formularioAyuda">
+
+                <!-- Formulario para registrar los datos del usuario -->
+                <form action="procesar_formulario.php" method="post">
+
+                    <!-- Campo oculto para proteger contra ataques CSRF -->
+                    <input
+                        type="hidden"
+                        name="csrfToken"
+                        value="<?php echo htmlspecialchars($_SESSION['csrfToken']); ?>"
+                    >
+
+                    <!-- Campo para ingresar el nombre -->
+                    <div class="filaCampo">
+
+                        <label for="nombreUsuario">Nombre:</label>
+
+                        <input
+                            type="text"
+                            id="nombreUsuario"
+                            name="nombreUsuario"
+                            placeholder="Escribe tu nombre"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Campo para ingresar la edad -->
+                    <div class="filaCampo">
+
+                        <label for="edadUsuario">Edad:</label>
+
+                        <input
+                            type="number"
+                            id="edadUsuario"
+                            name="edadUsuario"
+                            min="14"
+                            max="20"
+                            value="17"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Lista para seleccionar la carrera técnica -->
+                    <div class="filaCampo">
+
+                        <label for="carreraTecnica">Carrera Técnica:</label>
+
+                        <select id="carreraTecnica" name="carreraTecnica">
+
+                            <option value="Po">Programación 🖥️</option>
+                            <option value="Dgd">Diseño Gráfico Digital 🖌️</option>
+                            <option value="Do">Desarrollo Organizacional 🗃️</option>
+                            <option value="Ec">Electrónica 🔌</option>
+                            <option value="Mc">Mecatrónica 🤖</option>
+                            <option value="Smec">Soporte y Gestión de Tecnologías de la Información 🧑‍🔧</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Campo para ingresar el correo electrónico -->
+                    <div class="filaCampo">
+
+                        <label for="correoUsuario">Correo Electrónico:</label>
+
+                        <input
+                            type="email"
+                            id="correoUsuario"
+                            name="correoUsuario"
+                            placeholder="Escribe tu correo electrónico"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Campo para escribir el mensaje -->
+                    <div class="filaCampo">
+
+                        <label for="mensajeUsuario">Mensaje:</label>
+
+                        <textarea
+                            id="mensajeUsuario"
+                            name="mensajeUsuario"
+                            rows="3"
+                            placeholder="Escribe tus proyectadas"
+                            required
+                        ></textarea>
+
+                    </div>
+
+                    <!-- Casilla para aceptar el uso de datos personales -->
+                    <div class="consentimientoUsuario">
+
+                        <input
+                            type="checkbox"
+                            name="consentimiento"
+                            id="consentimiento"
+                            value="1"
+                            required
+                        >
+
+                        <label for="consentimiento">
+                            Acepto el uso de mis datos para atender esta solicitud.
+                        </label>
+
+                    </div>
+
+                    <!-- Botón para enviar el formulario -->
+                    <div class="filaBoton">
+
+                        <button type="submit" class="botonAyuda">
+                            Registrarse
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Pie de página del sitio web -->
+    <footer>
+
+        <!-- Nombre y marca de la empresa -->
+        <div class="footerMarca">
+            Mente Sana <span>AYAX · LOMS</span>
         </div>
 
-        <!-- Texto a la derecha -->
-        <div class="texto-ayuda">
-            <h1>No estás solo</h1>
+        <!-- Frase institucional -->
+        <p class="footerFrase">
+            Cuidar tu mente es parte de tu bienestar.
+        </p>
 
-            <h3>Pedir ayuda también es una forma
-                de cuidarte.</h3>
+        <!-- Línea divisoria del pie de página -->
+        <div class="footerLinea"></div>
 
-            <p>
-                Si te sientes triste, abrumado o con dificultades
-                para manejar tus emociones. Para recibir ayuda
-                puedes registrarte, y nos pondremos en contacto contigo.
-            </p>
-        </div>
+        <!-- Aviso de derechos de autor -->
+        <p class="footerCopy">
+            © 2026 Mente Sana AYAX · LOMS
+            · Todos los derechos reservados.
+        </p>
 
-        <!-- Formulario -->
-      
-<div class="formulario-ayuda">
+    </footer>
 
-    <form action="procesar_formulario.php" method="post">
-
-        <div class="fila-campo">
-            <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" name="nombre"
-                placeholder="Escribe tu nombre" required>
-        </div>
-
-        <div class="fila-campo">
-            <label for="edad">Edad:</label>
-            <input type="number" id="edad" name="edad"
-                min="14" max="20" value="17" required>
-        </div>
-
-        <div class="fila-campo">
-            <label for="carrera">Carrera Técnica:</label>
-            <select id="carrera" name="carrera">
-                <option value="Po">Programación 🖥️</option>
-                <option value="Dgd">Diseño Gráfico Digital 🖌️</option>
-                <option value="Do">Desarrollo Organizacional 🗃️</option>
-                <option value="Ec">Electrónica 🔌</option>
-                <option value="Mc">Mecatrónica 🤖</option>
-                <option value="Smec">Soporte y Gestión de Tecnologías de la Información 🧑‍🔧</option>
-            </select>
-        </div>
-
-        <div class="fila-campo">
-            <label for="correo">Correo Electrónico:</label>
-            <input type="email" id="correo" name="correo"
-                placeholder="Escribe tu correo electrónico" required>
-        </div>
-
-        <div class="fila-campo">
-            <label for="mensaje">Mensaje:</label>
-            <textarea id="mensaje" name="mensaje" rows="3"
-                placeholder="Escribe tus proyectadas" required></textarea>
-        </div>
-            <div class="consentimiento">
-            <input type="checkbox"
-                   name="consentimiento"
-                   id="consentimiento"
-                   value="1"
-                   required>
-
-            <label for="consentimiento">
-                Acepto el uso de mis datos para atender esta solicitud.
-            </label>
-        </div>
-        
-        <div class="fila-boton">
-            <button type="submit" class="Boton_ayuda">
-                Registrarse
-            </button>
-        </div>
-
-    </form>
-</div>
-
-    </section>
-</main>
-
-
-
-
-<footer>
-    <div class="footer-marca">
-        Mente Sana <span>AYAX · LOMS</span>
-    </div>
-
-    <p class="footer-frase">
-        Cuidar tu mente es parte de tu bienestar.
-    </p>
-
-    <div class="footer-linea"></div>
-
-    <p class="footer-copy">
-        © 2026 Mente Sana AYAX · LOMS
-        · Todos los derechos reservados.
-    </p>
-</footer>
+</body>
+</html>
